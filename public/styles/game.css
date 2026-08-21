@@ -1,0 +1,145 @@
+:root {
+    --primary-color: #800000;
+    --secondary-color: #FFFFFF;
+    --hover-color: yellow;
+    --background-color: lightblue;
+    --border-color: black;
+}
+body {
+    text-align: center;
+    padding: 0px;
+    margin: 0px;
+    background-color: var(--background-color);
+}
+
+h1 {
+    background-color: var(--primary-color);
+    margin: 0px;
+    color: var(--secondary-color);
+    padding: 1vh;
+}
+
+#scores {
+    position: absolute;
+    text-align: left;
+    margin: 1vw;
+    top: 40vh;
+    transform: translate(0px, -50%);
+    -webkit-transform: translate(0px, -50%);
+    -moz-transform: translate(0px, -50%);
+    -ms-transform: translate(0px, -50%);
+    -o-transform: translate(0px, -50%);
+}
+
+#endTurnButton {
+    position: absolute;
+    right: 0vw;
+    width: 10vw;
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    margin: 1vw;
+    top: 40vh;
+    min-height: 50px;
+    min-width: 85px;
+    max-width: 20vw;
+    max-height: 10vh;
+    width: 200px;
+    height: 100px;
+    transform: translate(0px, -50%);
+    -webkit-transform: translate(0px, -50%);
+    -moz-transform: translate(0px, -50%);
+    -ms-transform: translate(0px, -50%);
+    -o-transform: translate(0px, -50%);
+}
+
+.card {
+    padding: 0px;
+    margin: 0px;
+    background-color: lightgray;
+    border: none;
+    width: 20vw;
+    flex-shrink: 1;
+    max-width: max-content;
+    max-height: 25vh;
+    border: var(--border-color) solid 2px;
+}
+
+.hoverable:hover {
+    border: var(--hover-color) solid 2px;
+}
+
+.hoverable {
+    border: var(--border-color) solid 2px;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    width: 30vw;
+    height: 10vh;
+    text-align: center;
+    vertical-align: middle;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vh;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border: var(--border-color) solid 2px;
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+}
+
+.card > img {
+    flex-shrink: 1;
+}
+
+#cardSlot {
+    margin: auto;
+    align-items: center;
+    position: absolute;
+    bottom: 20vh;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+}
+
+#opponentCardSlot {
+    margin: auto;
+    align-items: center;
+    position: absolute;
+    top: 20vh;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+}
+
+#hand {
+    position: absolute;
+    bottom: 5vh;
+    display: flex;
+    justify-content: center;
+    gap: 1vw;
+    width: 100%;
+    flex-shrink: 1;
+}
+
+#returnButton {
+    max-width: fit-content;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Sign Up</title>
+   <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+   <div id="root"></div>
+   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+   <script type="text/babel">
+      function RegistrationForm() {
+         const [username, setUsername] = React.useState("");
+         const [password, setPassword] = React.useState("");
+         const [errorMessage, setErrorMessage] = React.useState("");
+         const [usernameError, setUsernameError] = React.useState("");
+         const [passwordError, setPasswordError] = React.useState("");
+
+         function validateUsername() {
+            const isValid = /^[a-zA-Z0-9]+$/.test(username);
+            setUsernameError(isValid ? "" : "Username must contain only letters or numbers.");
+            return isValid;
+         }
+
+         function validatePassword() {
+            const isLongEnough = password.length >= 8;
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasSymbol = /[!@#$%^&*]/.test(password);
+            
+            if (!isLongEnough) {
+               setPasswordError("Password must be at least 8 characters long.");
+            } else if (!hasUpperCase) {
+               setPasswordError("Password must contain at least one uppercase letter.");
+            } else if (!hasLowerCase) {
+               setPasswordError("Password must contain at least one lowercase letter.");
+            } else if (!hasSymbol) {
+               setPasswordError("Password must contain at least one special character (!@#$%^&*).");
+            } else {
+               setPasswordError("");
+               return true;
+            }
+            return false;
+         }
+
+         function handleSubmit(event) {
+            event.preventDefault();
+            const isUsernameValid = validateUsername();
+            const isPasswordValid = validatePassword();
+
+            if (isUsernameValid && isPasswordValid) {
+               fetch("/api/signup", {
+                  method: "POST",
+                  headers: {
+                     "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({ username, password }),
+               })
+               .then(response => response.json())
+               .then(data => {
+                  if (data.success) {
+                     window.location.href = "/login";
+                  } else {
+                     setErrorMessage(data.message);
+                  }
+               });
+            }
+         }
+
+         return (
+            <form onSubmit={handleSubmit}>
+               <div class="header-bar">
+                  Sign Up
+               </div>
+               <br></br>
+               <br></br>
+               <br></br>
+               <br></br>
+               <p>
+                  <label>
+                     Username: 
+                     <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required/>
+                  </label>
+               </p>
+               {usernameError && <p className="error">{usernameError}</p>}
+               <p>
+                  <label>
+                     Password: 
+                     <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+                  </label>
+               </p>
+               {passwordError && <p className="error">{passwordError}</p>}
+               {errorMessage && <p className="error">{errorMessage}</p>}
+               <button class="navButton" type="submit">Register</button>
+               <p>
+                  Already have an account? <a href="/login.html">Login</a>
+               </p>
+            </form>
+         );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<RegistrationForm />);
+   </script>
+</body>
+
+</html>

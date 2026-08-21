@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Login</title>
+   <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+   <div id="root"></div>
+   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+   <script type="text/babel">
+      sessionStorage.clear();
+      function LoginForm() {
+         const [username, setUsername] = React.useState("");
+         const [password, setPassword] = React.useState("");
+         const [errorMessage, setErrorMessage] = React.useState("");
+
+         function handleSubmit(event) {
+            event.preventDefault();
+            fetch("/api/login", {
+               method: "POST",
+               headers: {
+                  "Content-Type": "application/json",
+               },
+               body: JSON.stringify({ username, password }),
+            })
+            .then(response => response.json())
+            .then(data => {
+               if (data.success) {
+                  sessionStorage["username"] = username;
+                  window.location.href = "/home.html";
+               } else {
+                  setErrorMessage(data.message);
+               }
+            });
+         }
+
+         return (
+            <form onSubmit={handleSubmit}>
+               <div class="header-bar">
+                  Login Page
+               </div>
+               <br></br>
+               <br></br>
+               <br></br>
+               <br></br>
+               <p>
+                  <label>
+                     Username: 
+                     <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required/>
+                  </label>
+               </p>   
+               <p>
+                  <label>
+                     Password: 
+                     <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+                  </label>
+               </p>
+               {errorMessage && <p className="error">{errorMessage}</p>}
+               <button class="navButton" type="submit">Login</button>
+               <p>
+                  Don’t have an account? <a href="/signup.html">Sign Up</a>
+               </p>
+               <p>
+                  Change your password? <a href="/changePassword.html">Reset Password</a>
+               </p>
+            </form>
+         );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<LoginForm />);
+   </script>
+</body>
+</html>

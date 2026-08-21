@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Home Page</title>
+   <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        function Leaderboard() {
+            const [leaderboard, setLeaderboard] = React.useState([]);
+            const [error, setError] = React.useState("");
+            const [currentStat, setCurrentStat] = React.useState("Wins");
+
+            function fetchLeaderboard(stat) {
+                fetch(`/api/leaderboard?stat=${stat}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch leaderboard.");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    setLeaderboard(data);
+                    setCurrentStat(stat);
+                })
+                .catch(error => setError(error.message));
+            }
+
+            React.useEffect(() => {
+                fetchLeaderboard("Wins");
+            }, []);
+
+            if (error) {
+                return <p className="error">{error}</p>;
+            }
+
+            return (
+                <div>
+                <div class="header-bar">
+                    Leaderboards
+                </div>
+                <br></br>
+                <br></br>
+                <br></br>
+                <br></br>
+                <div className="button-row">
+                    <button class="navButton" onClick={() => fetchLeaderboard("Games Played")}>Games Played</button>
+                    <button class="navButton" onClick={() => fetchLeaderboard("Wins")}>Total Wins</button>
+                    <button class="navButton" onClick={() => fetchLeaderboard("Points Won")}>Points Won</button>
+                    <button class="navButton" onClick={() => fetchLeaderboard("Rocks Used")}>Rocks Used</button>
+                    <button class="navButton" onClick={() => fetchLeaderboard("Papers Used")}>Papers Used</button>
+                    <button class="navButton" onClick={() => fetchLeaderboard("Scissors Used")}>Scissor Used</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>{currentStat}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {leaderboard.map((user, index) => (
+                            <tr key={index}>
+                            <td>{user.username}</td>
+                            <td>{user[currentStat]}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+                <button class="navButton" onClick={() => (window.location.href = '/home.html')}>Back to Home</button>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<Leaderboard />);
+   </script>
+</body>
+</html>

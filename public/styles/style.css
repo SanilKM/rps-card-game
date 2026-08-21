@@ -1,0 +1,95 @@
+body {
+    background-color: lightblue;
+    text-align: center;
+}
+
+.root {
+    display: flex;
+    align-items: center;
+}
+
+.header-bar {
+    background-color: #800000;
+    color: white;
+    text-align: left;
+    height: 60px;
+    line-height: 60px;
+    font-size: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-left: 20px;
+}
+
+p {
+    font-size: 1.2rem;
+}
+
+button.navButton {
+    background-color: #800000;
+    color: white;
+    text-align: center;
+    height: 60px;
+    width: 80%;
+    font-size: 1.2rem;
+    min-width: 96px;
+}
+
+input[type="text"],
+input[type="password"] {
+    padding: 10px;
+    font-size: 1.2rem;
+    text-align: center;
+    border: 2px solid black;
+    border-radius: 15px;
+    flex: 1;
+    height: 40px;
+    width: 200px;
+    -webkit-border-radius: 15px;
+    -moz-border-radius: 15px;
+    -ms-border-radius: 15px;
+    -o-border-radius: 15px;
+}
+
+button[type="submit"] {
+    width: 40%;
+    min-width: 48px;
+}
+
+table {
+    font-size: 1.5rem;
+    margin: auto;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+td {
+    width: 30%;
+    height: 30px;
+}
+
+thead {
+    font-size: 2rem;
+}
+
+.button-row > button {
+    width: 15%;
+    min-width: 60px;
+}
+
+@media (max-width: 915px) {
+    .button-row > button {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .button-row > button {
+        flex-wrap: wrap;
+    }
+}
+
+.error {
+    color: red;
+}

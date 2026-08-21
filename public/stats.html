@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>User Stats</title>
+   <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <div id="root"></div>
+   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+   <script type="text/babel">
+      function Stats() {
+         const [stats, setStats] = React.useState(null);
+         const [error, setError] = React.useState("");
+
+         React.useEffect(() => {
+            fetchStats();
+         }, []);
+
+         function fetchStats() {
+            fetch("/api/stats")
+               .then(response => {
+                  if (!response.ok) {
+                     throw new Error("Failed to fetch stats.");
+                  }
+                  return response.json();
+               })
+               .then(data => setStats(data))
+               .catch(error => setError(error.message));
+         }
+
+         if (error) {
+            return <p className="error">{error}</p>;
+         }
+
+         if (!stats) {
+            return <p>Loading...</p>;
+         }
+
+         return (
+            <div>
+                <div class="header-bar">
+                    User Stats
+                </div>
+                <br></br>
+                <br></br>
+                <br></br>
+                <br></br>
+                <table>
+                  <tbody>
+                     <tr>
+                        <td>Games Played:</td>
+                        <td>{stats["Games Played"]}</td>
+                     </tr>
+                     <tr>
+                        <td>Wins:</td>
+                        <td>{stats["Wins"]}</td>
+                     </tr>
+                     <tr>
+                        <td>Points Won:</td>
+                        <td>{stats["Points Won"]}</td>
+                     </tr>
+                     <tr>
+                        <td>Rocks Used:</td>
+                        <td>{stats["Rocks Used"]}</td>
+                     </tr>
+                     <tr>
+                        <td>Papers Used:</td>
+                        <td>{stats["Papers Used"]}</td>
+                     </tr>
+                     <tr>
+                        <td>Scissors Used:</td>
+                        <td>{stats["Scissors Used"]}</td>
+                     </tr>
+                  </tbody>
+               </table>
+               <button class="navButton" onClick={() => (window.location.href = '/home.html')}>Back to Home</button>
+            </div>
+         );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<Stats />);
+   </script>
+</body>
+</html>

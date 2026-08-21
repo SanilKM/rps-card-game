@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Home Page</title>
+   <link rel="stylesheet" href="styles/style.css">
+   <style>
+    #onlineGameMessage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      background-color: #fc5e5e;
+      padding: 2vw;
+      border: white 2px solid;
+    }
+    #closeButton {
+      position: absolute;
+      top: 0px;
+      right: 0px;
+      background-color: #800000;
+      color: white;
+      font-size: 1rem;
+    }
+    #gameFormsContainer {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 4px;
+      border: yellow solid 2px;
+    }
+    #gameCodeInput {
+      all: revert;
+      grid-column: 2/3;
+      grid-row: 1/2;
+    }
+    #hostGameButton {
+      grid-column: 1/2;
+      grid-row: 1/3;
+      height: 10vh;
+      font-size: 0.8rem;
+      min-height: 20px;
+      min-width: fit-content;
+      text-align: center;
+    }
+    #joinGameButton {
+      grid-column: 2/3;
+      grid-row: 2/3;
+      text-align: center;
+    }
+   </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    function handleNavigation(path) {
+          window.location.href = path;
+        }
+
+        function handleLogout() {
+            fetch("/api/logout", {
+               method: "POST",
+               headers: {
+                  "Content-Type": "application/json",
+               }
+            })
+            .then(response => response.json())
+            .then(data => {
+               if (data.success) {
+                  window.location.href = "/login.html";
+               }
+            });
+         }
+         async function joinGame(event) {
+          event.preventDefault();
+          let gameCode = document.getElementById("gameCodeInput").value.toString();
+          let errorMsg = "";
+          let response = await fetch("/api/roomExists", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              "gameCode": gameCode,
+            }),
+          })
+          .then(response => response.json())
+          .then(data => {if(data["exists"]) {
+            sessionStorage.setItem("gameCode", gameCode);
+            sessionStorage["playerScore"] = 0;
+            sessionStorage["opponentScore"] = 0;
+            handleNavigation("/api/joinOnlineGame");
+          }
+        else {
+          alert("Error: " + data["message"]);
+        }});
+         }
+         async function createOnlineGame(event) {
+          event.preventDefault();
+          let gameCode = Math.trunc(Math.random() * 80000000 + 10000000); // random 8 digit number
+          gameCode = gameCode.toString();
+          let codeExists = false;
+          while(!codeExists) {
+            let response = await fetch("/api/roomExists", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                "gameCode": gameCode,
+              }),
+            })
+            .then(response => response.json())
+            .then(data => {if(!data["exists"]) {
+              sessionStorage.setItem("gameCode", gameCode);
+              codeExists = true;
+            }
+          });
+          response = await fetch("/api/createOnlineGame", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                "gameCode": gameCode,
+              }),
+            })
+          sessionStorage["playerScore"] = 0;
+          sessionStorage["opponentScore"] = 0;
+          handleNavigation("/onlineGame.html");
+      }
+         }
+    function ShowOnlineGame() {
+        return (
+          <div>
+              <div class="header-bar">
+                Home Page
+              </div>
+              <br></br>
+              <br></br>
+              <br></br>
+              <br></br>
+              <div id="onlineGameMessage">
+                <h2>Play Online</h2>
+                <button id="closeButton" onClick={() => root.render(<HomePage />)}>x</button>
+                <div id="gameFormsContainer">
+                  <form method="POST" action="createOnlineGame">
+                    <button id="hostGameButton" onClick={createOnlineGame} type="submit">Create Game</button>
+                  </form>
+                  <form method="GET" action="joinOnlineGame" encType="application/json">
+                    <input type="text" placeholder="code" name="gameCode" id="gameCodeInput" required></input>
+                    <br></br>
+                    <button id="joinGameButton" onClick={joinGame} type="submit">Join Game</button>
+                  </form>
+                </div>
+              </div>
+              <button class="navButton" onClick={() => handleNavigation('/game.html')}>Play Against CPU</button>
+              <br /><br />
+              <button class="navButton" onClick={() => root.render(<HomePage />)}>Play Online</button>
+              <br /><br />
+              <button class="navButton" onClick={() => handleNavigation('/stats.html')}>View Stats</button>
+              <br /><br />
+              <button class="navButton" onClick={() => handleNavigation('/leaderboard.html')}>Leaderboards</button>
+              <br /><br />
+              <button class="navButton" onClick={handleLogout}>Quit Game</button>
+          </div>
+        );
+    }
+    function HomePage() {
+        return (
+          <div>
+              <div class="header-bar">
+                Home Page
+              </div>
+              <br></br>
+              <br></br>
+              <br></br>
+              <br></br>
+              <button class="navButton" onClick={() => handleNavigation('/game.html')}>Play Against CPU</button>
+              <br /><br />
+              <button class="navButton" onClick={() => root.render(<ShowOnlineGame />)}>Play Online</button>
+              <br /><br />
+              <button class="navButton" onClick={() => handleNavigation('/stats.html')}>View Stats</button>
+              <br /><br />
+              <button class="navButton" onClick={() => handleNavigation('/leaderboard.html')}>Leaderboards</button>
+              <br /><br />
+              <button class="navButton" onClick={handleLogout}>Quit Game</button>
+          </div>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<HomePage />);
+  </script>
+</body>
+
+</html>
